@@ -5,7 +5,12 @@ import { api } from "@/lib/api"
 import type { Pallet, WarehouseSnapshot } from "@/lib/types"
 import { STORAGE_CAPACITY } from "@/lib/warehouse"
 
-export const POLL_MS = 5000
+/**
+ * Floor refresh interval. The brief requires changes from other sessions to
+ * appear within 5 s; polling every 3 s keeps the worst case (interval + request
+ * time) comfortably under that.
+ */
+export const POLL_MS = 3000
 
 interface WarehouseState extends Resource<WarehouseSnapshot> {
   byLocation: Map<string, Pallet>

@@ -25,6 +25,9 @@ export function can(role: Role | undefined, permission: Permission) {
 
 export const ROLES: Role[] = ["admin", "auditor", "technician"]
 
+/** Roles an admin can grant in the app. Admin accounts come from setup only. */
+export const ASSIGNABLE_ROLES: Role[] = ["auditor", "technician"]
+
 export const ROLE_LABEL: Record<Role, string> = {
   admin: "Admin",
   auditor: "Auditor",

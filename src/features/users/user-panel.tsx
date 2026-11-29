@@ -24,7 +24,7 @@ import { Input } from "@/components/ui/input"
 import { UserAvatar } from "@/components/layout/user-menu"
 import { ApiError, api, errorMessage } from "@/lib/api"
 import { formatDateTime, formatRelative } from "@/lib/format"
-import { ROLES, ROLE_DESCRIPTION, ROLE_LABEL } from "@/lib/permissions"
+import { ASSIGNABLE_ROLES, ROLE_DESCRIPTION, ROLE_LABEL } from "@/lib/permissions"
 import type { Role, User, UserInput } from "@/lib/types"
 import {
   hasErrors,
@@ -198,7 +198,7 @@ function RolePicker({
 }) {
   return (
     <div role="radiogroup" aria-label="Role" className="grid gap-1.5">
-      {ROLES.map((r) => {
+      {ASSIGNABLE_ROLES.map((r) => {
         const active = value === r
         return (
           <button
@@ -431,8 +431,22 @@ function EditUserForm({
       </Field>
       <Field data-invalid={!!errors.role}>
         <FieldLabel>Role</FieldLabel>
-        <RolePicker value={role} onChange={setRole} disabled={isSelf} />
-        {isSelf && <FieldDescription>You can't change your own role.</FieldDescription>}
+        {user.role === "admin" ? (
+          <>
+            <div className="flex items-center justify-between border px-3 py-2">
+              <span className="text-xs font-medium">{ROLE_LABEL.admin}</span>
+              <span className="text-[11px] text-muted-foreground">{ROLE_DESCRIPTION.admin}</span>
+            </div>
+            <FieldDescription>
+              Admin accounts are provisioned at setup, so their role can't be changed here.
+            </FieldDescription>
+          </>
+        ) : (
+          <>
+            <RolePicker value={role} onChange={setRole} disabled={isSelf} />
+            {isSelf && <FieldDescription>You can't change your own role.</FieldDescription>}
+          </>
+        )}
       </Field>
     </form>
   )

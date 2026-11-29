@@ -16,7 +16,7 @@ export function SyncIndicator({ className }: { className?: string }) {
         "flex items-center gap-1.5 text-[11px] text-muted-foreground",
         className
       )}
-      title="Floor state refreshes every 5 seconds"
+      title="Floor state refreshes every 3 seconds"
       aria-live="polite"
     >
       <span className="relative flex size-1.5">

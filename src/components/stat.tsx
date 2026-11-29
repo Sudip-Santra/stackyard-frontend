@@ -11,6 +11,7 @@ export function Stat({
   accent,
   children,
   className,
+  testId,
 }: {
   label: React.ReactNode
   value: React.ReactNode
@@ -19,6 +20,8 @@ export function Stat({
   accent?: "free" | "occupied" | "primary"
   children?: React.ReactNode
   className?: string
+  /** data-testid on the value, for end-to-end tests. */
+  testId?: string
 }) {
   return (
     <div className={cn("relative min-w-0 px-3 py-3 md:px-4", className)}>
@@ -37,7 +40,10 @@ export function Stat({
         <span className="truncate">{label}</span>
       </div>
       <div className="mt-1.5 flex items-baseline gap-1">
-        <span className="tabular text-xl leading-none font-semibold tracking-tight md:text-2xl">
+        <span
+          data-testid={testId}
+          className="tabular text-xl leading-none font-semibold tracking-tight md:text-2xl"
+        >
           {value}
         </span>
         {suffix && (

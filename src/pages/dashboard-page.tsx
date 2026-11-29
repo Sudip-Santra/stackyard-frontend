@@ -82,6 +82,7 @@ export function DashboardPage() {
 
       <div className="grid grid-cols-2 gap-px border bg-border lg:grid-cols-4 [&>*]:bg-background">
         <Stat
+          testId="kpi-occupied"
           label="Occupied"
           accent="occupied"
           value={data ? occupied : "–"}
@@ -91,6 +92,7 @@ export function DashboardPage() {
           <MeterBar value={utilization} className="mt-2" />
         </Stat>
         <Stat
+          testId="kpi-free"
           label="Free"
           accent="free"
           value={data ? free : "–"}
