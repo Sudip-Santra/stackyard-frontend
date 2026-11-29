@@ -6,6 +6,10 @@ import { defineConfig } from "vite"
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    host: process.env.HOST || "localhost",
+    port: Number(process.env.PORT) || 5173,
+  },
   resolve: {
     alias: {
       "@": resolve(import.meta.dirname, "./src"),

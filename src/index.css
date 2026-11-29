@@ -39,6 +39,11 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
+    --color-free: var(--free);
+    --color-free-foreground: var(--free-foreground);
+    --color-occupied: var(--occupied);
+    --color-occupied-foreground: var(--occupied-foreground);
+    --color-transfer: var(--transfer);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -72,7 +77,12 @@
     --chart-3: oklch(0.681 0.162 75.834);
     --chart-4: oklch(0.554 0.135 66.442);
     --chart-5: oklch(0.476 0.114 61.907);
-    --radius: 0.875rem;
+    --radius: 0rem;
+    --free: oklch(0.6 0.15 155);
+    --free-foreground: oklch(0.42 0.11 155);
+    --occupied: oklch(0.6 0.2 25);
+    --occupied-foreground: oklch(0.48 0.18 25);
+    --transfer: oklch(0.511 0.096 186.391);
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.6 0.118 184.704);
@@ -107,6 +117,11 @@
     --chart-3: oklch(0.681 0.162 75.834);
     --chart-4: oklch(0.554 0.135 66.442);
     --chart-5: oklch(0.476 0.114 61.907);
+    --free: oklch(0.68 0.15 155);
+    --free-foreground: oklch(0.78 0.13 155);
+    --occupied: oklch(0.65 0.19 25);
+    --occupied-foreground: oklch(0.75 0.15 25);
+    --transfer: oklch(0.7 0.12 186);
     --sidebar: oklch(0.205 0 0);
     --sidebar-foreground: oklch(0.985 0 0);
     --sidebar-primary: oklch(0.704 0.14 182.503);
@@ -130,4 +145,45 @@
   html {
     @apply font-sans;
     }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+  body {
+    @apply antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--transfer) 14%, transparent) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+@keyframes cell-flash {
+  0% {
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
 }

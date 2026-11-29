@@ -1,0 +1,409 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "demo_admin",
+      "fullName": "Aarav Mehta",
+      "role": "admin",
+      "isActive": true,
+      "password": "demo-admin-pass",
+      "createdDaysAgo": 40,
+      "lastLoginHoursAgo": 2
+    },
+    {
+      "id": 2,
+      "username": "demo_auditor",
+      "fullName": "Isha Kulkarni",
+      "role": "auditor",
+      "isActive": true,
+      "password": "demo-auditor-pass",
+      "createdDaysAgo": 38,
+      "lastLoginHoursAgo": 20
+    },
+    {
+      "id": 3,
+      "username": "demo_technician",
+      "fullName": "Rohan Desai",
+      "role": "technician",
+      "isActive": true,
+      "password": "demo-tech-pass",
+      "createdDaysAgo": 38,
+      "lastLoginHoursAgo": 1
+    },
+    {
+      "id": 4,
+      "username": "n.iyer",
+      "fullName": "Neha Iyer",
+      "role": "technician",
+      "isActive": true,
+      "password": "demo-tech-pass",
+      "createdDaysAgo": 21,
+      "lastLoginHoursAgo": 30
+    },
+    {
+      "id": 5,
+      "username": "k.shah",
+      "fullName": "Kabir Shah",
+      "role": "auditor",
+      "isActive": false,
+      "password": "demo-auditor-pass",
+      "createdDaysAgo": 60,
+      "lastLoginHoursAgo": 400
+    }
+  ],
+  "pallets": [
+    {
+      "palletNumber": "PLT-1001",
+      "barcode": "8901234500011",
+      "product": "Copper wire spools 2.5mm",
+      "quantity": 48,
+      "location": "B1",
+      "loadedHoursAgo": 140,
+      "loadedBy": "demo_technician"
+    },
+    {
+      "palletNumber": "PLT-1004",
+      "barcode": "8901234500042",
+      "product": "Hydraulic fittings kit",
+      "quantity": 120,
+      "location": "D1",
+      "loadedHoursAgo": 96,
+      "loadedBy": "n.iyer"
+    },
+    {
+      "palletNumber": "PLT-1007",
+      "barcode": "8901234500073",
+      "product": "Corrugated boxes 40x30",
+      "quantity": 600,
+      "location": "A2",
+      "loadedHoursAgo": 90,
+      "loadedBy": "demo_technician"
+    },
+    {
+      "palletNumber": "PLT-1009",
+      "barcode": "8901234500097",
+      "product": "Bearing assembly 6204",
+      "quantity": 250,
+      "location": "C2",
+      "loadedHoursAgo": 72,
+      "loadedBy": "demo_technician"
+    },
+    {
+      "palletNumber": "PLT-1012",
+      "barcode": "8901234500127",
+      "product": "LED panel 60x60",
+      "quantity": 36,
+      "location": "E2",
+      "loadedHoursAgo": 60,
+      "loadedBy": "n.iyer"
+    },
+    {
+      "palletNumber": "PLT-1015",
+      "barcode": "8901234500158",
+      "product": "Industrial adhesive 5L",
+      "quantity": 64,
+      "location": "B3",
+      "loadedHoursAgo": 50,
+      "loadedBy": "demo_technician"
+    },
+    {
+      "palletNumber": "PLT-1018",
+      "barcode": "8901234500189",
+      "product": "Steel brackets M8",
+      "quantity": 900,
+      "location": "D3",
+      "loadedHoursAgo": 30,
+      "loadedBy": "demo_admin"
+    },
+    {
+      "palletNumber": "PLT-1021",
+      "barcode": "8901234500219",
+      "product": "PVC conduit 25mm",
+      "quantity": 180,
+      "location": "A4",
+      "loadedHoursAgo": 26,
+      "loadedBy": "n.iyer"
+    },
+    {
+      "palletNumber": "PLT-1023",
+      "barcode": "8901234500233",
+      "product": "Safety helmets",
+      "quantity": 75,
+      "location": "C4",
+      "loadedHoursAgo": 9,
+      "loadedBy": "demo_technician"
+    },
+    {
+      "palletNumber": "PLT-1026",
+      "barcode": "8901234500264",
+      "product": "Thermal paper rolls",
+      "quantity": 320,
+      "location": "E4",
+      "loadedHoursAgo": 5,
+      "loadedBy": "demo_technician"
+    },
+    {
+      "palletNumber": "PLT-1028",
+      "barcode": "8901234500288",
+      "product": "Lubricant drums 20L",
+      "quantity": 16,
+      "location": "B5",
+      "loadedHoursAgo": 3,
+      "loadedBy": "demo_technician"
+    }
+  ],
+  "movements": [
+    {
+      "type": "load",
+      "palletNumber": "PLT-1028",
+      "product": "Lubricant drums 20L",
+      "location": "B5",
+      "performedBy": "demo_technician",
+      "hoursAgo": 3
+    },
+    {
+      "type": "unload",
+      "palletNumber": "PLT-1024",
+      "product": "Packing foam sheets",
+      "location": "D5",
+      "performedBy": "demo_technician",
+      "hoursAgo": 4
+    },
+    {
+      "type": "load",
+      "palletNumber": "PLT-1026",
+      "product": "Thermal paper rolls",
+      "location": "E4",
+      "performedBy": "demo_technician",
+      "hoursAgo": 5
+    },
+    {
+      "type": "load",
+      "palletNumber": "PLT-1023",
+      "product": "Safety helmets",
+      "location": "C4",
+      "performedBy": "demo_technician",
+      "hoursAgo": 9
+    },
+    {
+      "type": "unload",
+      "palletNumber": "PLT-1019",
+      "product": "Cable ties 300mm",
+      "location": "C5",
+      "performedBy": "n.iyer",
+      "hoursAgo": 22
+    },
+    {
+      "type": "load",
+      "palletNumber": "PLT-1021",
+      "product": "PVC conduit 25mm",
+      "location": "A4",
+      "performedBy": "n.iyer",
+      "hoursAgo": 26
+    },
+    {
+      "type": "load",
+      "palletNumber": "PLT-1018",
+      "product": "Steel brackets M8",
+      "location": "D3",
+      "performedBy": "demo_admin",
+      "hoursAgo": 30
+    },
+    {
+      "type": "unload",
+      "palletNumber": "PLT-1016",
+      "product": "Glass jars 500ml",
+      "location": "E3",
+      "performedBy": "demo_technician",
+      "hoursAgo": 44
+    },
+    {
+      "type": "load",
+      "palletNumber": "PLT-1015",
+      "product": "Industrial adhesive 5L",
+      "location": "B3",
+      "performedBy": "demo_technician",
+      "hoursAgo": 50
+    },
+    {
+      "type": "load",
+      "palletNumber": "PLT-1012",
+      "product": "LED panel 60x60",
+      "location": "E2",
+      "performedBy": "n.iyer",
+      "hoursAgo": 60
+    }
+  ],
+  "shuttle": {
+    "code": "SH-01",
+    "name": "Floor shuttle",
+    "status": "idle",
+    "battery": 82,
+    "position": "A1",
+    "updatedMinutesAgo": 3
+  },
+  "occupancyHistory": [
+    {
+      "daysAgo": 6,
+      "occupied": 7
+    },
+    {
+      "daysAgo": 5,
+      "occupied": 8
+    },
+    {
+      "daysAgo": 4,
+      "occupied": 10
+    },
+    {
+      "daysAgo": 3,
+      "occupied": 9
+    },
+    {
+      "daysAgo": 2,
+      "occupied": 10
+    },
+    {
+      "daysAgo": 1,
+      "occupied": 10
+    }
+  ],
+  "activityExtras": [
+    {
+      "hoursAgo": 0.6,
+      "module": "auth",
+      "action": "logout",
+      "actor": "demo_technician",
+      "summary": "Rohan Desai signed out"
+    },
+    {
+      "hoursAgo": 2.5,
+      "module": "auth",
+      "action": "login_failed",
+      "attemptedUsername": "admin",
+      "summary": "Sign-in failed for unknown user \"admin\"",
+      "message": "Incorrect username or password.",
+      "ip": "203.0.113.24",
+      "device": "Firefox · Linux"
+    },
+    {
+      "hoursAgo": 2.4,
+      "module": "auth",
+      "action": "login_failed",
+      "actor": "demo_admin",
+      "summary": "Sign-in failed for Aarav Mehta",
+      "message": "Incorrect username or password."
+    },
+    {
+      "hoursAgo": 19,
+      "module": "auth",
+      "action": "permission_denied",
+      "actor": "demo_auditor",
+      "summary": "Isha Kulkarni was denied: unload pallet",
+      "message": "You don't have permission to do that.",
+      "metadata": {
+        "Attempted": "Unload C4",
+        "Required permission": "stock:operate"
+      }
+    },
+    {
+      "hoursAgo": 31,
+      "module": "stock",
+      "action": "load_failed",
+      "actor": "n.iyer",
+      "summary": "Load of PLT-1020 to D3 failed",
+      "message": "D3 was just filled by another session. Pick another location.",
+      "target": {
+        "type": "location",
+        "id": "D3"
+      },
+      "metadata": {
+        "Pallet number": "PLT-1020",
+        "Barcode": "8901234500202",
+        "Item": "Paint thinner 1L",
+        "Quantity": 48,
+        "Destination": "D3"
+      }
+    },
+    {
+      "hoursAgo": 45,
+      "module": "stock",
+      "action": "unload_failed",
+      "actor": "demo_technician",
+      "summary": "Unload from E3 failed",
+      "message": "E3 is already empty. It may have been unloaded in another session.",
+      "target": {
+        "type": "location",
+        "id": "E3"
+      }
+    },
+    {
+      "hoursAgo": 70,
+      "module": "users",
+      "action": "user_create_failed",
+      "actor": "demo_admin",
+      "summary": "Creating user \"n.iyer\" failed",
+      "message": "Username is already taken",
+      "metadata": {
+        "Username": "n.iyer",
+        "Role": "Technician"
+      }
+    },
+    {
+      "hoursAgo": 480,
+      "module": "users",
+      "action": "password_reset",
+      "actor": "demo_admin",
+      "summary": "Password reset for Neha Iyer",
+      "target": {
+        "type": "user",
+        "id": "n.iyer",
+        "label": "Neha Iyer"
+      },
+      "metadata": {
+        "Sessions revoked": "Yes"
+      }
+    },
+    {
+      "hoursAgo": 200,
+      "module": "users",
+      "action": "user_updated",
+      "actor": "demo_admin",
+      "summary": "Isha Kulkarni updated",
+      "target": {
+        "type": "user",
+        "id": "demo_auditor",
+        "label": "Isha Kulkarni"
+      },
+      "changes": [
+        {
+          "field": "Full name",
+          "from": "Isha K.",
+          "to": "Isha Kulkarni"
+        }
+      ]
+    },
+    {
+      "hoursAgo": 360,
+      "module": "users",
+      "action": "access_removed",
+      "actor": "demo_admin",
+      "summary": "Access removed for Kabir Shah",
+      "target": {
+        "type": "user",
+        "id": "k.shah",
+        "label": "Kabir Shah"
+      },
+      "changes": [
+        {
+          "field": "Status",
+          "from": "Active",
+          "to": "Access removed"
+        }
+      ],
+      "metadata": {
+        "Sessions revoked": "Yes"
+      }
+    }
+  ]
+}
