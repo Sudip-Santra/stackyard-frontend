@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "")
 
   // The evaluator may supply any of these (brief §7); first non-empty wins.
+  // "/" means same origin (the UI host proxies /api to the API).
   const apiBaseUrl = (
     env.VITE_API_BASE_URL ||
     env.API_BASE_URL ||

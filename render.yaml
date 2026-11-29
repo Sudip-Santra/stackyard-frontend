@@ -1,0 +1,30 @@
+# Render Blueprint for the Stackyard UI (https://render.com/docs/blueprint-spec)
+#
+# The UI calls the API through its own origin: /api/* is rewritten (proxied) to the
+# API service, so the HttpOnly session cookie is first-party and isn't blocked as a
+# third-party cookie (*.onrender.com subdomains are different sites to browsers).
+services:
+  - type: web
+    name: stackyard
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL      # "/" = same origin via the /api rewrite below
+        value: /
+      - key: NODE_VERSION
+        value: "22"
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: same-origin
+    routes:
+      - type: rewrite               # proxy API calls (replace with the API service URL)
+        source: /api/*
+        destination: https://stackyard-api.onrender.com/api/*
+      - type: rewrite               # single-page app: deep links serve index.html
+        source: /*
+        destination: /index.html

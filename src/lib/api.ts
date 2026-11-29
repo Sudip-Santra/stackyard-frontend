@@ -23,6 +23,10 @@ import type {
   WarehouseSnapshot,
 } from "./types"
 
+/**
+ * API origin. Empty means "same origin as the UI" (set VITE_API_BASE_URL=/ when the
+ * UI host proxies /api to the API, as in the hosted deployment).
+ */
 export const API_BASE_URL = __API_BASE_URL__
 
 export class ApiError extends Error {
@@ -65,7 +69,7 @@ async function request<T>(
   path: string,
   { body, query }: { body?: unknown; query?: Query } = {}
 ): Promise<T> {
-  const url = new URL(API_BASE_URL + path)
+  const url = new URL(path, API_BASE_URL || window.location.origin)
   for (const [k, v] of Object.entries(query ?? {}))
     if (v !== undefined && v !== "") url.searchParams.set(k, String(v))
 
