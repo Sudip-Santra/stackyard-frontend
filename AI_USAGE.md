@@ -8,6 +8,9 @@
   [API](https://github.com/Sudip-Santra/stackyard-backend)): reading and editing files, running shell
   commands (tests, migrations, linters, builds) and driving a headless Chromium via Playwright to
   check the UI.
+- For deployment, the agent used **Render's REST API** with an API key I provided (revoked
+  afterwards) to create the database, both services, routes and environment variables, and to read
+  build logs. Secrets were kept out of the repositories and command output.
 - No other AI tools were used for code. All work was reviewed and directed by me.
 
 ## How I worked
@@ -85,12 +88,16 @@ RBAC + activity log, warehouse + shuttle, dashboard, activity API) → frontend 
 | Stray `auth_user` tables from switching to a custom user model | inspecting the dev database | rebuilt the empty dev schema |
 | An unrequested `@types/node` version bump appeared | `git status` before commit | discarded |
 | Absolute local paths in the recorded test report | scanning before commit | replaced with `<repo>` |
+| Hosted API never went live: Render's health checks got `400` | build logs showed `/health/` returning 400 (internal `Host` not in `ALLOWED_HOSTS`) | answer `/health/` before Host validation; tested |
+| Pushes didn't redeploy | deploy list unchanged after push (repos linked by URL) | trigger deploys explicitly |
+| Render assigned suffixed service names | create-service response | updated the `/api` rewrite, allowed hosts and CORS origin |
 
 ## Remaining uncertainty
 
-- **Hosted cookies across sites**: if the UI and API end up on different sites, browsers with strict
-  third-party-cookie policies may not send the session cookie unless `/api` is proxied through the
-  UI host. To be confirmed during deployment.
+- **Hosted cookies**: resolved by proxying `/api` through the UI host; verified the cookie is
+  `HttpOnly; Secure; SameSite=Lax` and first-party, and the hosted Playwright run passed. Behaviour in
+  every browser (e.g. older Safari) was not individually tested.
+- **Free-tier hosting**: cold starts after idle; the free database expires on 29 Dec 2026.
 - **Evaluator environment**: tested on Windows with Node 24 and Python 3.11. Other OS/Node versions
   ≥ 20.19 are expected to work but were not run.
 - **Concurrency on SQLite vs PostgreSQL**: correctness relies on database constraints (tested on

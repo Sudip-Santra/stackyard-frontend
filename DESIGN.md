@@ -98,6 +98,10 @@ module that talks HTTP, normalising errors to `ApiError {status, message, fieldE
 A single `WarehouseProvider` polls the floor snapshot so the map, shuttle card and dashboard always
 agree.
 
+**Hosting** — Render: static UI site that proxies `/api/*` to a gunicorn/Django web service, backed
+by Render PostgreSQL. The proxy keeps the session cookie first-party. Details and local-vs-hosted
+differences: [README → Deployment](README.md#deployment).
+
 **Configuration** — all environment-driven. The API selects PostgreSQL when `DATABASE_URL` is set,
 otherwise SQLite at `SQLITE_PATH`. The UI resolves its API URL from `VITE_API_BASE_URL`,
 `API_BASE_URL` or `REACT_APP_API_BASE_URL` (first non-empty) in `vite.config.ts`.
@@ -420,6 +424,9 @@ failures are auditable.
 | **Admin role not assignable in-app** | Admins can create admins | Matches the brief's wording; prevents privilege escalation. |
 | **Side panel for forms** | Centred modal | Keeps the map in view; better on mobile (bottom sheet). Still a modal dialog semantically. |
 | **SQLite locally, PostgreSQL hosted** | One engine everywhere | SQLite is required for evaluation; hosted filesystems are ephemeral. Code is engine-agnostic and tests run on both. |
+| **UI proxies `/api` (same origin)** | UI calls the API host directly | Keeps the session cookie first-party on free subdomains; no `SameSite=None`, no third-party-cookie blocking. Cost: one extra hop through Render's edge. |
+| **Render PostgreSQL (free)** | Neon / other managed Postgres | One provider, created via API; its 30-day expiry (29 Dec 2026) covers the required 14 days after the deadline. |
+| **`/health/` answered before Host validation** | Add the platform's internal host to `ALLOWED_HOSTS` | Health checkers use internal addresses that change; the probe returns nothing host-dependent, and every other path still validates `Host`. |
 | **Serial e2e tests** | Parallel workers | Tests share one database; serial + unique data keeps them deterministic. |
 
 ---

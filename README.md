@@ -23,6 +23,7 @@ This repository is the **React + TypeScript frontend**. The **Django REST Framew
 - [Environment variables](#environment-variables)
 - [Demo accounts](#demo-accounts)
 - [Tests](#tests)
+- [Deployment](#deployment)
 - [Project structure](#project-structure)
 - [Known limitations](#known-limitations)
 - [Attribution](#attribution)
@@ -35,11 +36,14 @@ This repository is the **React + TypeScript frontend**. The **Django REST Framew
 | --- | --- |
 | UI repository (this) | <https://github.com/Sudip-Santra/stackyard-frontend> |
 | API repository | <https://github.com/Sudip-Santra/stackyard-backend> — setup: [API README](https://github.com/Sudip-Santra/stackyard-backend#readme) |
-| Hosted UI (HTTPS, Render) | _to be added after deployment_ |
-| Hosted API (HTTPS, Render) | _to be added after deployment_ |
-| Browser login URL | _hosted UI_ + `/login` |
-| API docs (Swagger / ReDoc) | _hosted API_ + `/docs` and `/redoc` |
-| Health check | _hosted API_ + `/health/` |
+| Hosted UI (HTTPS, Render) | <https://stackyard-kb2n.onrender.com> |
+| Hosted API (HTTPS, Render) | <https://stackyard-api-rwrq.onrender.com> |
+| **Browser login URL** | <https://stackyard-kb2n.onrender.com/login> |
+| API docs (Swagger / ReDoc) | <https://stackyard-api-rwrq.onrender.com/docs> · <https://stackyard-api-rwrq.onrender.com/redoc> |
+| Health check | <https://stackyard-api-rwrq.onrender.com/health/> |
+
+Hosted on Render's free tier: the first request after ~15 minutes idle wakes the API (cold start,
+up to about a minute). See [Deployment](#deployment).
 
 ---
 
@@ -251,6 +255,7 @@ Playwright 1.65.1, Chromium): fresh SQLite database → `migrate --noinput` → 
 | 1 | fresh SQLite | **18 passed**, 0 failed, 0 skipped, 0 flaky | 69 s |
 | 2 | same SQLite DB (repeatability) | **18 passed** | ~66 s |
 | earlier runs | PostgreSQL 17 (development DB) | 18 passed on each of the last 4 full runs | ~70 s |
+| hosted | Render (UI + API + PostgreSQL 16), via the UI's `/api` proxy, hosted demo accounts | **17 passed** (user-creation test excluded so the hosted demo isn't left with test users) | 2.6 min |
 
 The full JSON report of run 1 is committed at
 [`docs/test-results/playwright-2026-11-29-sqlite.json`](docs/test-results/playwright-2026-11-29-sqlite.json)
@@ -272,6 +277,46 @@ Failures found by the suite during development and fixed:
 - Tests need the seeded floor (at least one occupied and two free locations); otherwise the
   affected tests **skip** rather than fail.
 - Serial execution (shared database) makes the suite ~70 s.
+
+---
+
+## Deployment
+
+Hosted on **Render** (free tier), Singapore region:
+
+```mermaid
+flowchart LR
+  B[Browser] -- "HTTPS" --> S["Static site<br/>stackyard-kb2n.onrender.com<br/>(Vite build in dist/)"]
+  S -- "rewrite /api/* (proxy)" --> W["Web service<br/>stackyard-api-rwrq.onrender.com<br/>gunicorn + Django"]
+  W --> P[("Render PostgreSQL 16<br/>free, persistent")]
+```
+
+| Service | Source | Build | Start / publish |
+| --- | --- | --- | --- |
+| UI — static site | `stackyard-frontend@main` | `npm ci && npm run build` with `VITE_API_BASE_URL=/` | publishes `dist/`; rewrites `/api/*` → API, `/*` → `/index.html` |
+| API — web service | `stackyard-backend@main` | `pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py seed_demo` | `gunicorn config.wsgi:application --workers 2`; health check `/health/` |
+| Database | Render PostgreSQL 16 (free) | — | connection string in the API's `DATABASE_URL` |
+
+- **Why the `/api` proxy:** `*.onrender.com` subdomains are different *sites* to browsers, so a
+  cookie set directly by the API would be third-party and may be blocked. Proxying through the UI
+  makes the HttpOnly session cookie first-party (`Secure; SameSite=Lax`).
+- **Secrets** (database URL, Django secret key, hosted demo passwords) are set only in Render's
+  environment, never in the repositories. Each repo has a `render.yaml` describing its service.
+- **Deploys** are triggered from Render (the repositories are linked by public URL, so pushes don't
+  auto-deploy).
+
+**Differences between local and hosted operation** [brief §7]
+
+| | Local / evaluation | Hosted (Render) |
+| --- | --- | --- |
+| Database | SQLite at `SQLITE_PATH` (or PostgreSQL via `DATABASE_URL`) | Render PostgreSQL 16 |
+| API server | `manage.py runserver` | gunicorn (2 workers) |
+| UI | Vite dev server (`npm start`) | static production build |
+| API address in the UI | `http://127.0.0.1:8000` (CORS + `SameSite=Lax`, same site) | same origin via `/api` proxy |
+| Cookie | `HttpOnly; SameSite=Lax` over http | `HttpOnly; Secure; SameSite=Lax` over https, HSTS |
+| `DEBUG` | `true` in the local `.env` | `false` (plus nosniff, `X-Frame-Options: DENY`, referrer policy) |
+| Demo data | `seed_demo` with your local `EVAL_*` | `seed_demo` at build with separate hosted passwords |
+| Day boundaries for the history chart | `WAREHOUSE_TIME_ZONE` (default UTC) | `Asia/Kolkata` |
 
 ---
 
@@ -298,12 +343,12 @@ vite.config.ts        API base URL mapping, HOST/PORT
 
 ## Known limitations
 
-- **Hosted demo:** being deployed on **Render** (free tier); URLs will be added above. Free-tier
-  services sleep when idle, so the first request after a pause can take up to about a minute (cold
-  start).
-- **Cross-site cookies when hosted:** the session is an HttpOnly cookie. If the UI and API are on
-  different sites, the plan is to proxy `/api` through the UI host so the cookie stays first-party;
-  the fallback is `SameSite=None; Secure`, which some browsers (e.g. Safari) may block.
+- **Free-tier hosting:** the Render API sleeps after ~15 minutes without traffic; the first request
+  afterwards can take up to about a minute. The free Render PostgreSQL database expires on
+  **29 Dec 2026** (after the required availability window).
+- **Hosted cookies:** the session cookie is first-party because the UI proxies `/api`. Calling the
+  hosted API directly from another site would need `AUTH_COOKIE_SAMESITE=None`, which some browsers
+  (e.g. Safari) block.
 - **Polling, not push:** updates arrive within ~3 s via polling; there are no WebSockets/SSE
   (rationale in `DESIGN.md`).
 - **No user deletion:** access is removed (deactivated) instead, preserving the audit trail.

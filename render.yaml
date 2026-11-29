@@ -22,9 +22,9 @@ services:
         name: Referrer-Policy
         value: same-origin
     routes:
-      - type: rewrite               # proxy API calls (replace with the API service URL)
+      - type: rewrite               # proxy API calls to the API service
         source: /api/*
-        destination: https://stackyard-api.onrender.com/api/*
+        destination: https://stackyard-api-rwrq.onrender.com/api/*
       - type: rewrite               # single-page app: deep links serve index.html
         source: /*
         destination: /index.html
