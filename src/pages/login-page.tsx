@@ -8,10 +8,17 @@ import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useAuth } from "@/features/auth/auth-context"
 import { errorMessage } from "@/lib/api"
-import { DEMO_ACCOUNTS } from "@/lib/mock-server"
+import type { Role } from "@/lib/types"
 import { ROLE_LABEL } from "@/lib/permissions"
 import { ALL_LOCATIONS, TRANSFER_POINT } from "@/lib/warehouse"
 import { cn } from "@/lib/utils"
+
+/** Demo usernames from the brief; passwords are supplied separately. */
+const DEMO_ACCOUNTS: { username: string; role: Role }[] = [
+  { username: "demo_admin", role: "admin" },
+  { username: "demo_auditor", role: "auditor" },
+  { username: "demo_technician", role: "technician" },
+]
 
 export function LoginPage() {
   const { status, signIn } = useAuth()
@@ -170,9 +177,10 @@ export function LoginPage() {
                     key={a.username}
                     type="button"
                     onClick={() => {
+                      // Fills the username only; passwords are never in the client.
                       setUsername(a.username)
-                      setPassword(a.password)
                       setError(undefined)
+                      document.getElementById("password")?.focus()
                     }}
                     className={cn(
                       "border px-2 py-1.5 text-left transition-colors hover:bg-muted",

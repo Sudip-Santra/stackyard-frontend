@@ -1,8 +1,8 @@
-import { Loader2Icon, LockIcon } from "lucide-react"
-import { Link, Navigate, Outlet, useLocation } from "react-router"
+import { Loader2Icon, LockIcon, SearchXIcon } from "lucide-react"
+import { Navigate, Outlet, useLocation } from "react-router"
 
-import { buttonVariants } from "@/components/ui/button"
-import type { Permission } from "@/lib/permissions"
+import { StatusPage } from "@/components/status-page"
+import { ROLE_LABEL, type Permission } from "@/lib/permissions"
 
 import { useAuth } from "./auth-context"
 
@@ -30,32 +30,41 @@ function FullscreenLoader() {
 }
 
 export function Forbidden() {
+  const { user } = useAuth()
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
-      <div className="flex size-10 items-center justify-center bg-muted text-muted-foreground">
-        <LockIcon className="size-4" />
-      </div>
-      <div>
-        <h1 className="text-sm font-semibold">You don't have access to this page</h1>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Ask an admin if you think your role should include it.
-        </p>
-      </div>
-      <Link to="/" className={buttonVariants({ variant: "outline" })}>
-        Back to warehouse map
-      </Link>
-    </div>
+    <StatusPage
+      code="403"
+      eyebrow="Restricted area"
+      title="You don't have access to this page"
+      description={
+        <>
+          Your role{user ? <> (<b className="text-foreground">{ROLE_LABEL[user.role]}</b>)</> : null}{" "}
+          doesn't include this section. Ask an admin if you think it should.
+        </>
+      }
+      focusCell="C3"
+      icon={<LockIcon />}
+      tone="occupied"
+    />
   )
 }
 
 export function NotFound() {
+  const location = useLocation()
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-24 text-center">
-      <div className="font-mono text-2xl font-semibold">404</div>
-      <p className="text-xs text-muted-foreground">This page doesn't exist.</p>
-      <Link to="/" className={buttonVariants({ variant: "outline" })}>
-        Back to warehouse map
-      </Link>
-    </div>
+    <StatusPage
+      code="404"
+      eyebrow="Location not found"
+      title="This page isn't on the floor"
+      description="The address may be mistyped, or the page has moved. Every storage location is accounted for — this one just doesn't exist."
+      focusCell="C3"
+      icon={<SearchXIcon />}
+      tone="primary"
+      detail={
+        <code className="inline-block max-w-full truncate border bg-muted/50 px-2 py-1 font-mono text-[11px] text-muted-foreground">
+          {location.pathname}
+        </code>
+      }
+    />
   )
 }

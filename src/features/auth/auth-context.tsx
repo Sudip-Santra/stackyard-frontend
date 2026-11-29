@@ -1,7 +1,7 @@
 import * as React from "react"
 import { toast } from "sonner"
 
-import { api, tokenStore } from "@/lib/api"
+import { api } from "@/lib/api"
 import { can, type Permission } from "@/lib/permissions"
 import type { User } from "@/lib/types"
 
@@ -19,55 +19,56 @@ interface AuthState {
 
 const AuthContext = React.createContext<AuthState | null>(null)
 
+/**
+ * The session lives in an HttpOnly cookie that JavaScript can't read, so the
+ * app learns whether it is signed in by asking the API (`GET /api/auth/me`).
+ */
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = React.useState<User | null>(null)
-  const [status, setStatus] = React.useState<Status>(() =>
-    tokenStore.get() ? "loading" : "anonymous"
-  )
+  const [status, setStatus] = React.useState<Status>("loading")
+  const authenticated = React.useRef(false)
+
+  const setSignedIn = React.useCallback((u: User | null) => {
+    authenticated.current = !!u
+    setUser(u)
+    setStatus(u ? "authenticated" : "anonymous")
+  }, [])
 
   React.useEffect(() => {
-    if (!tokenStore.get()) return
     api
       .me()
-      .then((u) => {
-        setUser(u)
-        setStatus("authenticated")
-      })
-      .catch(() => {
-        tokenStore.set(null)
-        setStatus("anonymous")
-      })
-  }, [])
+      .then((u) => setSignedIn(u))
+      .catch(() => setSignedIn(null))
+  }, [setSignedIn])
 
   React.useEffect(
     () =>
       onUnauthorized(() => {
-        if (!tokenStore.get()) return
-        tokenStore.set(null)
-        setUser(null)
-        setStatus("anonymous")
+        if (!authenticated.current) return
+        setSignedIn(null)
         toast.error("Your session ended. Please sign in again.")
       }),
-    []
+    [setSignedIn]
   )
 
-  const signIn = React.useCallback(async (username: string, password: string) => {
-    const session = await api.login(username, password)
-    tokenStore.set(session.token)
-    setUser(session.user)
-    setStatus("authenticated")
-    return session.user
-  }, [])
+  const signIn = React.useCallback(
+    async (username: string, password: string) => {
+      const session = await api.login(username, password)
+      setSignedIn(session.user)
+      return session.user
+    },
+    [setSignedIn]
+  )
 
   const signOut = React.useCallback(async () => {
     try {
       await api.logout()
+    } catch {
+      /* the cookie may already be gone; sign out locally regardless */
     } finally {
-      tokenStore.set(null)
-      setUser(null)
-      setStatus("anonymous")
+      setSignedIn(null)
     }
-  }, [])
+  }, [setSignedIn])
 
   const value = React.useMemo<AuthState>(
     () => ({

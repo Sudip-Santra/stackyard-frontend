@@ -19,6 +19,7 @@ export interface Pallet {
   location: string
   loadedAt: string
   loadedBy: string
+  status?: "in_stock" | "unloaded"
 }
 
 export type ShuttleState = "idle" | "busy" | "charging" | "fault"
@@ -54,6 +55,9 @@ export interface OccupancyPoint {
 export interface WarehouseSnapshot {
   pallets: Pallet[]
   shuttle: Shuttle
+  capacity: number
+  occupied: number
+  free: number
   syncedAt: string
 }
 
@@ -78,9 +82,10 @@ export interface UserUpdate {
   isActive: boolean
 }
 
+/** Login response. The session token itself is only in an HttpOnly cookie. */
 export interface Session {
-  token: string
   user: User
+  expiresAt: string
 }
 
 export type ActivityModule = "auth" | "stock" | "shuttle" | "users"
@@ -152,6 +157,8 @@ export interface ActivityQuery {
 export interface ActivityPage {
   items: ActivityEntry[]
   total: number
+  offset?: number
+  limit?: number
   /** Counts per module for the current time range, search and outcome. */
   moduleCounts: Record<ActivityModule, number>
 }

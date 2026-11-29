@@ -201,7 +201,7 @@ export function ActivityLogPage() {
       const res = await api.activity({
         ...toQuery(filters, 0),
         offset: 0,
-        limit: 10_000,
+        limit: 5000,
       })
       downloadCsv(res.items)
       toast.success(`Exported ${res.items.length} events`)
